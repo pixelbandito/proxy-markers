@@ -1,3 +1,5 @@
+HASTILY VIBE CODED SPOT SOLUTION. DO NOT TRUST.
+
 # Proxy sheet editor
 
 A small web app that edits printable proxy sheets (PDF). It runs in the browser. The PDF stays on your computer.
