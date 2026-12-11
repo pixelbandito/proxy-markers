@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proxy sheet editor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    { "imports": { "pdf-lib": "./vendor/pdf-lib.esm.min.js" } }
+  </script>
+</head>
+<body>
+  <aside id="panel">
+    <h1>Proxy sheet editor</h1>
+
+    <section>
+      <button id="open" class="primary">Open PDF…</button>
+      <input id="file" type="file" accept="application/pdf" hidden>
+      <button id="download" disabled>Download edited PDF</button>
+      <button id="close" disabled>Close PDF</button>
+      <p id="info" class="hint">Open a printable sheet, or drop it on this window. The file stays on this computer. The browser keeps it, so you can refresh the page.</p>
+    </section>
+
+    <section id="tools" hidden>
+      <h2>View</h2>
+      <div class="row">
+        <button id="prev" title="Previous page">◀</button>
+        <span id="pageLabel">Page 1 / 1</span>
+        <button id="next" title="Next page">▶</button>
+      </div>
+      <div class="row">
+        <button id="rotateLeft" title="Rotate left">⟲ Rotate</button>
+        <button id="rotateRight" title="Rotate right">Rotate ⟳</button>
+        <button id="fit">Fit</button>
+      </div>
+      <p class="hint">Drag or scroll to move. Pinch, or hold Ctrl and scroll, to zoom.</p>
+    </section>
+
+    <section id="watermarkSection" hidden>
+      <h2><label><input id="wmOn" type="checkbox"> Watermark</label></h2>
+      <div class="body">
+        <div class="row segmented">
+          <label><input type="radio" name="wmKind" value="text" checked> Text</label>
+          <label><input type="radio" name="wmKind" value="image"> Image</label>
+        </div>
+        <div id="wmTextRows">
+          <label class="field">Text <input id="wmText" type="text" value="PROXY"></label>
+          <label class="field">Font
+            <select id="wmFont">
+              <option value="Helvetica, Arial, sans-serif">Sans</option>
+              <option value="Georgia, 'Times New Roman', serif">Serif</option>
+              <option value="'Courier New', monospace">Mono</option>
+              <option value="Impact, 'Arial Black', sans-serif">Impact</option>
+            </select>
+          </label>
+          <label class="field">Color <input id="wmColor" type="color" value="#ffffff"></label>
+          <label class="check"><input id="wmBold" type="checkbox" checked> Bold</label>
+        </div>
+        <div id="wmImageRows" hidden>
+          <button id="wmPick">Choose image…</button>
+          <input id="wmFile" type="file" accept="image/*" hidden>
+          <span id="wmImageName" class="hint"></span>
+        </div>
+        <label class="field">Size <input id="wmWidth" type="range" min="5" max="120" value="60"></label>
+        <label class="field">Across <input id="wmX" type="range" min="0" max="100" value="50"></label>
+        <label class="field">Down <input id="wmY" type="range" min="0" max="100" value="50"></label>
+        <label class="field">Angle <input id="wmAngle" type="range" min="-180" max="180" value="-30"></label>
+        <label class="field">Opacity <input id="wmOpacity" type="range" min="5" max="100" value="35"></label>
+        <label class="field">Blend
+          <select id="wmBlend">
+            <option value="normal">Normal</option>
+            <option value="multiply">Multiply (white disappears)</option>
+            <option value="screen">Screen (black disappears)</option>
+            <option value="overlay">Overlay</option>
+            <option value="soft-light">Soft light</option>
+            <option value="color-burn">Color burn</option>
+            <option value="color-dodge">Color dodge</option>
+            <option value="darken">Darken</option>
+            <option value="lighten">Lighten</option>
+          </select>
+        </label>
+        <p class="hint">Normal with a transparent PNG is the safest choice for print.</p>
+      </div>
+    </section>
+
+    <section id="borderSection" hidden>
+      <h2><label><input id="borderOn" type="checkbox"> Border color</label></h2>
+      <div class="body">
+        <label class="field">Color <input id="borderColor" type="color" value="#ffffff"></label>
+        <label class="check"><input id="borderFit" type="checkbox" checked> Fit each card</label>
+        <div id="borderNumbers">
+          <label class="field">Left <input id="bLeft" type="number" step="0.1" min="0"> mm</label>
+          <label class="field">Top <input id="bTop" type="number" step="0.1" min="0"> mm</label>
+          <label class="field">Right <input id="bRight" type="number" step="0.1" min="0"> mm</label>
+          <label class="field">Bottom <input id="bBottom" type="number" step="0.1" min="0"> mm</label>
+          <label class="field">Corner <input id="bRadius" type="number" step="0.1" min="0"> mm</label>
+        </div>
+        <label class="check"><input id="borderMarks" type="checkbox" checked> Draw corner cut marks</label>
+        <button id="detect">Detect borders again</button>
+        <p class="hint">The app finds the black border of each card. Turn off “Fit each card” to set one size for all cards.</p>
+      </div>
+    </section>
+
+    <p id="status" role="status"></p>
+  </aside>
+  <main id="stage">
+    <canvas id="canvas" class="pan"></canvas>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

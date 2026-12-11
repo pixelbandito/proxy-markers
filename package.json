@@ -1,0 +1,15 @@
+{
+  "name": "proxies",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Edit printable proxy sheets (PDF) in the browser without re-encoding the cards.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "vendor": "cp node_modules/pdf-lib/dist/pdf-lib.esm.min.js node_modules/pdf-lib/LICENSE.md vendor/ && mv vendor/LICENSE.md vendor/pdf-lib.LICENSE.md"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  }
+}
